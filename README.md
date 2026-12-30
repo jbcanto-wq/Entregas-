@@ -15,7 +15,14 @@ No iPhone, use o Safari: **Compartilhar → Adicionar à Tela de Início**.
 - Funciona sem internet depois do primeiro acesso
 - Backup e restauração em arquivo
 
-O status é atualizado à mão: o app não consulta lojas nem transportadoras.
+Na versão web o status é atualizado à mão: ela não consulta lojas nem transportadoras.
+
+## App Android
+Baixe o `entregas.apk` em **Releases**. A pasta `android/` rastreia pela API do [PacoteVício](https://pacotevicio.dev) (chave própria, em **Ajustes**), avisa em segundo plano a cada 2h (das 7h às 23h) e lembra quando a compra chega hoje.
+
+- Cobre Correios, AliExpress/Cainiao, Shopee, J&T, Anjun, Total Express e Jadlog. Loggi não é coberta.
+- Para trazer dados do app web: **Fazer backup** lá e **Restaurar backup** aqui.
+- O APK é de teste (assinatura muda a cada build): antes de atualizar, faça backup e desinstale o anterior.
 
 ## Seus dados
 Ficam só no seu aparelho. Limpar os dados do navegador apaga tudo, então faça backup.
