@@ -34,4 +34,9 @@ Ficam só no seu aparelho. Limpar os dados do navegador apaga tudo, então faça
 2. Edite os arquivos (`index.html` tem o app inteiro)
 3. Abra um **pull request**
 
+## Meus outros apps
+
+- [Fórmula 1 em Português](https://github.com/jbcanto-wq/formula-1-em-portugues): acompanhe a F1
+- [MegaCheck](https://github.com/jbcanto-wq/megacheck): confira jogos da Mega-Sena e Lotofácil
+
 Licença [MIT](LICENSE).
