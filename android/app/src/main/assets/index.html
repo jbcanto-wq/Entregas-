@@ -54,13 +54,13 @@ summary{cursor:pointer;margin-top:10px;font-weight:700}a{color:var(--te)}
 <h2 id="ftitle" style="margin:0">Nova compra</h2>
 <label>O que você comprou<input id="name" required maxlength="120"></label>
 <label>Loja<select id="store"></select></label>
+<label>Link do pedido<input id="url" inputmode="url" placeholder="Cole o link aqui"></label>
 <label>Status<select id="status"></select></label>
 <label>Previsão de entrega<input id="eta" type="date"></label>
 <label>Código de rastreio<input id="code" maxlength="60" autocapitalize="characters"></label>
 <p id="det"></p>
 <label>CPF/CNPJ do pedido (só se o rastreio pedir)<input id="doc" inputmode="numeric" maxlength="18"></label>
 <label>Valor (R$)<input id="price" inputmode="decimal" maxlength="15"></label>
-<label>Link do pedido<input id="url" type="url" placeholder="https://"></label>
 <label>Anotações<textarea id="note" rows="2" maxlength="500"></textarea></label>
 <div class="row"><button class="go">Salvar</button><button type="button" id="cancel">Cancelar</button><button type="button" id="del">Excluir</button></div>
 </form></dialog>
@@ -113,12 +113,14 @@ function card(i){
   const r=el('div','','row');
   if(i.status<3)r.append(btn('→ '+ST[i.status+1],()=>save({...i,status:i.status+1}),'go'));
   if(i.code){const b=btn('Copiar código',async()=>{try{await navigator.clipboard.writeText(i.code);b.textContent='Copiado ✓'}catch{b.textContent='Segure no código para copiar'}});r.append(b)}
-  const link=/^https:\/\//.test(i.url||'')?i.url:/^[A-Z]{2}\d{9}BR$/i.test(i.code||'')?'https://rastreamento.correios.com.br/app/index.php':BASE[i.store]?.[1];
-  if(link){const a=el('a','Rastrear ↗','b');a.href=link;a.target='_blank';a.rel='noopener';r.append(a)}
+  const order=findLink(i.url)||BASE[i.store]?.[1];
+  if(order)r.append(anchor(findLink(i.url)?'Abrir pedido ↗':'Meus pedidos ↗',order));
+  if(/^[A-Z]{2}\d{9}BR$/i.test(i.code||''))r.append(anchor('Site dos Correios ↗','https://rastreamento.correios.com.br/app/index.php'));
   if(i.code&&i.status<3)r.append(btn('Atualizar',()=>Android.refresh(i.id)));
   r.append(btn('Compartilhar',()=>Android.share(shareText(i))),btn('Editar',()=>openForm(i)));
   c.append(r);return c;
 }
+function anchor(t,u){const a=el('a',t,'b');a.href=u;a.target='_blank';a.rel='noopener';return a}
 function openForm(i){
   editing=i;$('f').reset();$('ftitle').textContent=i?'Editar compra':'Nova compra';
   $('store').replaceChildren(...stores().map(s=>new Option(s)));
@@ -141,7 +143,7 @@ $('f').onsubmit=e=>{
   e.preventDefault();
   const i={id:editing?.id||'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)};
   for(const k of FIELDS)i[k]=$(k).value.trim();
-  i.status=Number(i.status);i.code=i.code.replace(/\s/g,'').toUpperCase();
+  i.status=Number(i.status);i.url=findLink(i.url)||i.url;i.code=i.code.replace(/\s/g,'').toUpperCase();
   if(!i.name)return;
   if(editing&&i.code!==editing.code)Object.assign(i,{events:null,courier:'',mark:'',checked:0,trackError:''});
   const fresh=i.code&&(!editing||i.code!==editing.code);

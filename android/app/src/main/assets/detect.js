@@ -18,3 +18,5 @@ const brl=n=>'R$ '+n.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g
 const when=t=>{const d=new Date(t);return isNaN(d)?'':d.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})};
 const place=l=>!l?'':typeof l==='string'?l:[l.facility,[l.city,l.state].filter(Boolean).join('/')].filter(Boolean).join(', ');
 const shareText=i=>[i.name+' ('+i.store+')',i.code&&'Rastreio: '+i.code,i.events?.length&&'Último: '+[...i.events].sort((a,b)=>String(b.timestamp).localeCompare(String(a.timestamp)))[0].description].filter(Boolean).join('\n');
+// Aceita o texto inteiro que as lojas mandam ao compartilhar, ou o link sem https://
+const findLink=v=>{const t=String(v||'').trim();return t.match(/https:\/\/\S+/)?.[0]||(/^(www\.)?[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(t)?'https://'+t:'')};
