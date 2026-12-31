@@ -4,6 +4,8 @@ App simples para acompanhar compras online que ainda vão chegar.
 
 **Abrir:** https://jbcanto-wq.github.io/Entregas-/
 
+**[⬇️ Baixar o app Android (APK)](https://github.com/jbcanto-wq/Entregas-/releases/latest/download/entregas.apk)**
+
 ## Instalar no celular
 Abra o link no Chrome e toque em **⋮ → Adicionar à tela inicial** (ou **Instalar app**).
 No iPhone, use o Safari: **Compartilhar → Adicionar à Tela de Início**.
