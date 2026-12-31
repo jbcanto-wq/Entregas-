@@ -8,7 +8,7 @@ function detect(code){
     [/^BR\d{9,}[A-Z0-9]*$/,'Shopee SPX'],
     [/^TX[A-Z0-9]{8,}$/,'Total Express'],
     [/^AJ[A-Z0-9]{8,}$/,'Anjun'],
-    [/^888\d{12}$/,'J&T Express'],
+    [/^(888|999)\d{12}$/,'J&T Express'],
     [/^\d{14}$/,'Jadlog'],
   ];
   return rules.find(([r])=>r.test(c))?.[1]||'';

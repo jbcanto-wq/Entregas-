@@ -59,7 +59,7 @@ summary{cursor:pointer;margin-top:10px;font-weight:700}a{color:var(--te)}
 <label>Previsão de entrega<input id="eta" type="date"></label>
 <label>Código de rastreio<input id="code" maxlength="60" autocapitalize="characters"></label>
 <p id="det"></p>
-<label>CPF/CNPJ do pedido (só se o rastreio pedir)<input id="doc" inputmode="numeric" maxlength="18"></label>
+<label>Seu CPF/CNPJ, de quem recebe (só a J&amp;T pede)<input id="doc" inputmode="numeric" maxlength="18"></label>
 <label>Valor (R$)<input id="price" inputmode="decimal" maxlength="15"></label>
 <label>Anotações<textarea id="note" rows="2" maxlength="500"></textarea></label>
 <div class="row"><button class="go">Salvar</button><button type="button" id="cancel">Cancelar</button><button type="button" id="del">Excluir</button></div>
@@ -146,7 +146,8 @@ $('f').onsubmit=e=>{
   i.status=Number(i.status);i.url=findLink(i.url)||i.url;i.code=i.code.replace(/\s/g,'').toUpperCase();
   if(!i.name)return;
   if(editing&&i.code!==editing.code)Object.assign(i,{events:null,courier:'',mark:'',checked:0,trackError:''});
-  const fresh=i.code&&(!editing||i.code!==editing.code);
+  i.doc=i.doc.replace(/\D/g,'');
+  const fresh=i.code&&(!editing||i.code!==editing.code||i.doc!==(editing.doc||''));
   save(i);$('dlg').close();if(fresh)Android.refresh(i.id);
 };
 $('del').onclick=()=>{

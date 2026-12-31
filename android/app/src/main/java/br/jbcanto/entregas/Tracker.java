@@ -91,7 +91,7 @@ final class Tracker {
             if (status == 429) throw new ApiError("Limite de consultas atingido.", true);
             String msg = status == 404 ? "Ainda sem informações deste código."
                     : code.startsWith("courier_not") ? "Transportadora não suportada pelo rastreio."
-                    : code.contains("document") ? "Informe o CPF/CNPJ do pedido para rastrear."
+                    : code.contains("document") ? "A J&T pede o SEU CPF (de quem recebe). Toque em Editar e preencha."
                     : "Rastreio indisponível agora (" + status + ").";
             Store.merge(c, patch.put("trackError", msg), false);
             throw new ApiError(msg, false);
