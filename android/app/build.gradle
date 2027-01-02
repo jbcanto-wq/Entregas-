@@ -9,4 +9,16 @@ android {
         versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int)
         versionName '1.0'
     }
+    // Chave fixa (vinda dos Secrets do GitHub) permite atualizar sem desinstalar.
+    def keystore = System.getenv('KEYSTORE_FILE')
+    if (keystore) {
+        signingConfigs {
+            debug {
+                storeFile file(keystore)
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias 'entregas'
+                keyPassword System.getenv('KEYSTORE_PASSWORD')
+            }
+        }
+    }
 }

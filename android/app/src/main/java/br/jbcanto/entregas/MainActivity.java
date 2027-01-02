@@ -14,12 +14,17 @@ import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.Toast;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import org.json.JSONException;
 import org.json.JSONObject;
 
 public class MainActivity extends Activity {
     private WebView web;
     private ValueCallback<Uri[]> pick;
+    private String backup;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -58,9 +63,25 @@ public class MainActivity extends Activity {
     }
 
     @Override protected void onActivityResult(int req, int res, Intent data) {
+        if (req == 3) { writeBackup(res, data); return; }
         if (req != 1 || pick == null) return;
         pick.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(res, data));
         pick = null;
+    }
+
+    private void writeBackup(int res, Intent data) {
+        String json = backup;
+        backup = null;
+        if (res != RESULT_OK || data == null || data.getData() == null) return;
+        boolean ok = false;
+        if (json != null) {
+            try (OutputStream out = getContentResolver().openOutputStream(data.getData(), "wt")) {
+                out.write(json.getBytes(StandardCharsets.UTF_8));
+                ok = true;
+            } catch (IOException | RuntimeException ignored) { }
+        }
+        Toast.makeText(this, ok ? "Backup salvo." : "Não consegui salvar o backup. Tente de novo.",
+                Toast.LENGTH_LONG).show();
     }
 
     private void open(Intent i) {
@@ -85,6 +106,15 @@ public class MainActivity extends Activity {
         }
         @JavascriptInterface public void remove(String id) { Store.remove(MainActivity.this, id); }
         @JavascriptInterface public void refresh(String id) { update(id.isEmpty() ? null : id); }
+        @JavascriptInterface public void backup(String json) {
+            Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                    .setType("application/json").putExtra(Intent.EXTRA_TITLE, "entregas-backup.json");
+            runOnUiThread(() -> {
+                backup = json;
+                try { startActivityForResult(i, 3); }
+                catch (ActivityNotFoundException e) { backup = null; share(json); }
+            });
+        }
         @JavascriptInterface public void share(String text) {
             Intent i = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text);
             runOnUiThread(() -> open(Intent.createChooser(i, "Compartilhar")));

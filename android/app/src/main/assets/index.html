@@ -165,7 +165,7 @@ $('upd').onclick=()=>{$('msg').textContent='';Android.refresh('')};
 $('cfg').onclick=()=>{$('key').value=Android.key();$('kdlg').showModal()};
 $('kcancel').onclick=()=>$('kdlg').close();
 $('kf').onsubmit=e=>{e.preventDefault();Android.setKey($('key').value);$('kdlg').close()};
-$('exp').onclick=()=>Android.share(JSON.stringify({items:items.map(({doc,...i})=>i),custom}));
+$('exp').onclick=()=>Android.backup(JSON.stringify({items:items.map(({doc,...i})=>i),custom}));
 $('imp').onclick=()=>$('file').click();
 $('file').onchange=async e=>{
   try{const d=JSON.parse(await e.target.files[0].text());

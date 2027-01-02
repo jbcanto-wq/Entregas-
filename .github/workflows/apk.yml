@@ -15,7 +15,18 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
+      - env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/entregas.p12"
+            echo "KEYSTORE_FILE=$RUNNER_TEMP/entregas.p12" >> "$GITHUB_ENV"
+          else
+            echo "::warning::Sem KEYSTORE_BASE64: APK assinado com chave temporaria."
+          fi
       - run: gradle -p android assembleDebug
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
       - run: cp android/app/build/outputs/apk/debug/app-debug.apk entregas.apk
       - env:
           GH_TOKEN: ${{ github.token }}
