@@ -24,7 +24,7 @@ Baixe o `entregas.apk` em **Releases**. A pasta `android/` rastreia pela API do 
 
 - Cobre Correios, AliExpress/Cainiao, Shopee, J&T, Anjun, Total Express e Jadlog. Loggi não é coberta.
 - Para trazer dados do app web: **Fazer backup** lá e **Restaurar backup** aqui.
-- O APK é de teste (assinatura muda a cada build): antes de atualizar, faça backup e desinstale o anterior.
+- Com os Secrets `KEYSTORE_BASE64` e `KEYSTORE_PASSWORD` configurados, o APK atualiza por cima do anterior. Na troca da chave antiga (ou sem os Secrets), faça backup e desinstale antes.
 
 ## Seus dados
 Ficam só no seu aparelho. Limpar os dados do navegador apaga tudo, então faça backup.
